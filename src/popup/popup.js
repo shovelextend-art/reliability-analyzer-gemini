@@ -1,11 +1,11 @@
 document.addEventListener('DOMContentLoaded', async () => {
-  // 初始化状态
+
   await initializePopup();
   
-  // 监听存储变化，但只在数据实际变化时更新
+  // Listen for storage changes and update only on actual data changes
   chrome.storage.onChanged.addListener((changes, namespace) => {
     if (namespace === 'local') {
-      // 检查是否有分析相关的数据变化
+      // Check if there are any analysis-related data changes
       if (changes.analysisStatus || changes.analysisResult || changes.errorMessage) {
         initializePopup();
       }
@@ -21,7 +21,7 @@ async function initializePopup() {
   const resultEl = document.getElementById('resultContainer');
   const errorEl = document.getElementById('errorContainer');
   
-  // 重置显示
+  // Reset display
   statusEl.style.display = 'none';
   resultEl.style.display = 'none';
   errorEl.style.display = 'none';
@@ -49,21 +49,21 @@ async function initializePopup() {
 function displayResults(result) {
   if (!result) return;
   
-  // 更新综合结果
+  // Update overall result
   document.getElementById('summaryText').textContent = result.summary || 'Analyze Finished';
   
-  // 更新分数显示
+  // Update score display
   const compScore = document.getElementById('comprehensiveScore');
   const aiRiskScore = document.getElementById('aiRiskScore');
   
   compScore.textContent = result.comprehensiveScore || '0';
   aiRiskScore.textContent = result.aiRiskScore || '0';
   
-  // 设置分数颜色
+  // Set score color
   compScore.className = `score-circle ${getScoreClass(result.comprehensiveScore)}`;
   aiRiskScore.className = `score-circle ${getScoreClass(result.aiRiskScore, true)}`;
   
-  // 更新详细分析
+  // Update detailed analysis
   const detailedContainer = document.getElementById('detailedAnalysis');
   detailedContainer.innerHTML = '';
   
@@ -109,18 +109,18 @@ function createAnalysisItem(label, detail, itemKey) {
     </div>
   `;
   
-  // 添加点击事件处理
+  // Add click event handler
   itemEl.addEventListener('click', function(e) {
-    // 阻止事件冒泡，避免多次触发
+    // Prevent event bubbling to avoid multiple triggers
     e.stopPropagation();
     
     const evidenceEl = this.querySelector('.item-evidence');
     const isExpanded = evidenceEl.style.display === 'block';
     
-    // 切换显示状态
+    // Switch display state
     evidenceEl.style.display = isExpanded ? 'none' : 'block';
     
-    // 更新箭头指示
+    // Update arrow indicator
     if (isExpanded) {
       this.classList.remove('expanded');
     } else {
